@@ -29,9 +29,9 @@ body { font-family: var(--font-body); background: var(--paper); color: var(--ink
 /* ── Header ── */
 header { background: var(--deep); border-bottom: 2px solid var(--sky); padding: 12px 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 header h1 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: .04em; color: var(--cream); }
-#duet-btn { display: inline-flex; align-items: center; gap: 6px; background: #d97757; border: none; color: #fff; border-radius: 7px; padding: 6px 12px; font-family: var(--font-body); font-size: .8rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .15s, transform .15s; }
-#duet-btn:hover { background: #c4623f; transform: translateY(-1px); }
-#duet-btn svg { flex-shrink: 0; }
+#duet-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9px; overflow: hidden; flex-shrink: 0; margin-left: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .15s, box-shadow .15s; }
+#duet-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.4); }
+#duet-btn img { width: 100%; height: 100%; display: block; }
 header .subtitle { font-size: .8rem; color: var(--mist); opacity: .7; margin-left: auto; }
 #last-sync { font-size: .75rem; color: var(--mist); opacity: .6; }
 #refresh-btn { background: none; border: 1px solid var(--sky); color: var(--mist); border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: .78rem; transition: background .15s; }
@@ -259,9 +259,8 @@ body { height: 100vh; overflow: hidden; }
     <path d="M14 6L22 10V18L14 22L6 18V10L14 6Z" fill="#2880be" opacity=".5"/>
   </svg>
   <h1>J+H Ops Board</h1>
-  <a id="duet-btn" href="https://claude.ai/messages" title="Open Claude Duet">
-    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.2 6.6L21 9l-5.4 4.1L17.6 20 12 16.1 6.4 20l2-6.9L3 9l6.8-.4z"/></svg>
-    Claude Duet
+  <a id="duet-btn" href="https://claude.ai/messages" title="Open Claude Duet" aria-label="Open Claude Duet">
+    <img src="/ops/claude-logo.png" alt="Claude">
   </a>
   <span class="subtitle">Harvey · Jolie · Claude</span>
   <span id="last-sync"></span>
