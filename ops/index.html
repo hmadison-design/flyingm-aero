@@ -18,139 +18,139 @@
   --amber:     #e8a030;
   --white:     #ffffff;
   --danger:    #c0392b;
+  --paper:     #f6f2e9;
   --font-display: 'Barlow Condensed', sans-serif;
   --font-body:    'Inter', sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: var(--font-body); background: var(--ink); color: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+body { font-family: var(--font-body); background: var(--paper); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
 
 /* ── Header ── */
-header { background: var(--deep); border-bottom: 2px solid var(--sky); padding: 14px 28px; display: flex; align-items: center; gap: 16px; }
+header { background: var(--deep); border-bottom: 2px solid var(--sky); padding: 12px 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 header h1 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: .04em; color: var(--cream); }
+#duet-btn { display: inline-flex; align-items: center; gap: 6px; background: #d97757; border: none; color: #fff; border-radius: 7px; padding: 6px 12px; font-family: var(--font-body); font-size: .8rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .15s, transform .15s; }
+#duet-btn:hover { background: #c4623f; transform: translateY(-1px); }
+#duet-btn svg { flex-shrink: 0; }
 header .subtitle { font-size: .8rem; color: var(--mist); opacity: .7; margin-left: auto; }
 #last-sync { font-size: .75rem; color: var(--mist); opacity: .6; }
 #refresh-btn { background: none; border: 1px solid var(--sky); color: var(--mist); border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: .78rem; transition: background .15s; }
 #refresh-btn:hover { background: var(--teal); }
 
+/* ── Search ── */
+.search-wrap { display: flex; align-items: center; gap: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 7px; overflow: hidden; background: rgba(255,255,255,.08); }
+#search-input { background: transparent; border: none; color: var(--cream); padding: 6px 10px; font-size: .82rem; font-family: var(--font-body); width: 190px; outline: none; }
+#search-input::placeholder { color: var(--mist); opacity: .6; }
+#search-scope { background: rgba(255,255,255,.1); border: none; border-left: 1px solid rgba(255,255,255,.2); color: var(--mist); font-size: .75rem; padding: 6px 8px; font-family: var(--font-body); outline: none; cursor: pointer; }
+#search-scope option { background: var(--deep); }
+
 /* ── Board — full viewport height, columns scroll independently ── */
 body { height: 100vh; overflow: hidden; }
-#board { display: flex; gap: 18px; padding: 16px 28px 16px; flex: 1; align-items: stretch; overflow-x: auto; height: 0; /* flex child fills remaining height */ }
-.column { flex: 1; min-width: 270px; max-width: 360px; background: rgba(255,255,255,.04); border-radius: 10px; border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; min-height: 0; }
-.col-header { padding: 14px 16px 10px; border-bottom: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.col-header h2 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.col-count { font-size: .72rem; background: rgba(255,255,255,.12); border-radius: 20px; padding: 1px 8px; color: var(--mist); }
+#board { display: flex; gap: 18px; padding: 18px 28px 18px; flex: 1; align-items: stretch; overflow-x: auto; height: 0; /* flex child fills remaining height */ }
+.column { --wall: #efebe1; flex: 1; min-width: 270px; max-width: 360px; background: var(--wall); border-radius: 10px; border: 1px solid rgba(9,31,46,.08); display: flex; flex-direction: column; min-height: 0; }
+.col-header { padding: 12px 14px 10px; border-bottom: 1px solid rgba(9,31,46,.08); display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.col-header h2 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); }
+.col-count { font-size: .72rem; background: rgba(9,31,46,.08); border-radius: 20px; padding: 1px 8px; color: var(--teal); }
 .col-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.col-dot.preflight      { background: var(--sky); }
-.col-dot.enroute        { background: #2EDEFF; }
-.col-dot.landed         { background: #00C853; }
-.col-dot.holdingpattern { background: #A1A1A1; }
-.col-dot.flyingm        { background: #4a8ecf; }
+.col-dot.preflight      { background: #6fb3e8; }
+.col-dot.enroute        { background: #f2c94c; }
+.col-dot.landed         { background: #6fcf97; }
+.col-dot.holdingpattern { background: #b8b8b8; }
+.col-dot.flyingm        { background: #b39ddb; }
+.col-tools { margin-left: auto; display: flex; gap: 4px; }
+.col-tool { background: none; border: 1px solid rgba(9,31,46,.2); color: var(--teal); border-radius: 5px; padding: 2px 8px; font-size: .7rem; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+.col-tool:hover { background: rgba(40,128,190,.1); }
+.col-tool:disabled { opacity: .35; cursor: default; background: none; }
+.col-tool.on { background: var(--sky); border-color: var(--sky); color: #fff; }
 
 /* ── Card list — scrollable, fills column height ── */
-.col-body { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.15) transparent; }
+.col-body { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(9,31,46,.2) transparent; }
 .col-body::-webkit-scrollbar { width: 4px; }
-.col-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
-.card-list { padding: 10px; min-height: 80px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.card-list.drag-over { background: rgba(40,128,190,.12); border-radius: 6px; }
-.add-card-footer { flex-shrink: 0; border-top: 1px solid rgba(255,255,255,.06); padding: 6px 10px 8px; }
+.col-body::-webkit-scrollbar-thumb { background: rgba(9,31,46,.2); border-radius: 4px; }
+.card-list { padding: 12px 12px 16px; min-height: 80px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.card-list.drag-over { background: rgba(40,128,190,.1); border-radius: 6px; }
+.add-card-footer { flex-shrink: 0; border-top: 1px solid rgba(9,31,46,.07); padding: 6px 10px 8px; }
 
-/* ── Cards ── */
-/* Base card — column-specific backgrounds override via data-col */
-.card { border-radius: 8px; padding: 10px 12px; cursor: pointer; user-select: none; position: relative; transition: box-shadow .15s; border: 1px solid transparent; }
+/* ── Cards: sticky notes stuck to a wall ── */
+.card { --note: #fff6a8; --note-edge: #f0e27a;
+  background: linear-gradient(170deg, var(--note) 0%, var(--note) 78%, var(--note-edge) 100%);
+  color: #2b2b2b; border-radius: 2px 2px 2px 2px; padding: 12px 14px 14px; cursor: pointer; user-select: none; position: relative;
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 3px 6px rgba(0,0,0,.08);
+  transition: top .15s, box-shadow .15s; top: 0; }
+/* Lifted bottom-right corner: a curled shadow under the corner plus a light fold */
+.card::after { content: ''; position: absolute; z-index: -1; right: 6px; bottom: 10px; width: 55%; height: 30%;
+  background: transparent; box-shadow: 8px 12px 12px rgba(0,0,0,.28); transform: rotate(5deg) skewX(8deg); }
+.card::before { content: ''; position: absolute; right: 0; bottom: 0; width: 22px; height: 22px;
+  background: linear-gradient(315deg, var(--wall) 0%, var(--wall) 45%, rgba(0,0,0,.10) 50%, var(--note-edge) 56%, var(--note) 100%);
+  border-top-left-radius: 4px; box-shadow: -1px -1px 2px rgba(0,0,0,.06); }
+.card-list, .archive-results { isolation: isolate; }
+.card:hover { top: -2px; box-shadow: 0 2px 3px rgba(0,0,0,.1), 0 8px 16px rgba(0,0,0,.12); }
 .card.dragging { opacity: .45; cursor: grabbing; }
 .card[draggable="true"] { cursor: grab; }
+.card.selected { outline: 3px solid var(--sky); outline-offset: 2px; }
 
-/* Column-specific card backgrounds and text colors */
-.card[data-col="Preflight"] { background: #174a7a; border-color: #2a6ba8; }
-.card[data-col="Preflight"]:hover { box-shadow: 0 4px 16px rgba(0,0,0,.4); border-color: #5ba0d8; }
-.card[data-col="Preflight"] .card-title { color: #e8f3fc; }
-.card[data-col="Preflight"] .card-notes { color: #a8cde8; }
-.card[data-col="Preflight"] .card-meta { color: #a8cde8; }
-.card[data-col="Preflight"] .card-delete { color: rgba(168,205,232,.4); }
-.card[data-col="Preflight"] .attach-chip { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); color: #c8dff0; }
-
-/* Enroute — bright cyan, dark text for contrast */
-.card[data-col="Enroute"] { background: #0a9aaa; border-color: #2EDEFF; }
-.card[data-col="Enroute"]:hover { box-shadow: 0 4px 16px rgba(0,0,0,.4); border-color: #7af0ff; }
-.card[data-col="Enroute"] .card-title { color: #001a1e; }
-.card[data-col="Enroute"] .card-notes { color: #003840; }
-.card[data-col="Enroute"] .card-meta { color: #003840; }
-.card[data-col="Enroute"] .card-delete { color: rgba(0,56,64,.5); }
-.card[data-col="Enroute"] .attach-chip { background: rgba(0,0,0,.15); border-color: rgba(0,0,0,.2); color: #001a1e; }
-.card[data-col="Enroute"] .badge-harvey { background: #0044cc; color: #fff; }
-.card[data-col="Enroute"] .badge-jolie  { background: #006655; color: #fff; }
-.card[data-col="Enroute"] .badge-both   { background: linear-gradient(90deg,#006655 50%,#0044cc 50%); color: #fff; }
-
-/* Landed — deep forest green, light text */
-.card[data-col="Landed"] { background: #00612D; border-color: #008a40; }
-.card[data-col="Landed"]:hover { box-shadow: 0 4px 16px rgba(0,0,0,.4); border-color: #00c85a; }
-.card[data-col="Landed"] .card-title { color: #d0ffe6; }
-.card[data-col="Landed"] .card-notes { color: #80dba8; }
-.card[data-col="Landed"] .card-meta { color: #80dba8; }
-.card[data-col="Landed"] .card-delete { color: rgba(128,219,168,.4); }
-.card[data-col="Landed"] .attach-chip { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); color: #a0f0c0; }
-
-/* Holding Pattern — medium grey, dark text */
-.card[data-col="Holding Pattern"] { background: #787878; border-color: #A1A1A1; }
-.card[data-col="Holding Pattern"]:hover { box-shadow: 0 4px 16px rgba(0,0,0,.4); border-color: #c8c8c8; }
-.card[data-col="Holding Pattern"] .card-title { color: #0a0a0a; }
-.card[data-col="Holding Pattern"] .card-notes { color: #1a1a1a; }
-.card[data-col="Holding Pattern"] .card-meta { color: #1a1a1a; }
-.card[data-col="Holding Pattern"] .card-delete { color: rgba(0,0,0,.35); }
-.card[data-col="Holding Pattern"] .attach-chip { background: rgba(0,0,0,.15); border-color: rgba(0,0,0,.2); color: #0a0a0a; }
-.card[data-col="Holding Pattern"] .badge-harvey { background: #0044cc; color: #fff; }
-.card[data-col="Holding Pattern"] .badge-jolie  { background: #006655; color: #fff; }
-.card[data-col="Holding Pattern"] .badge-both   { background: linear-gradient(90deg,#006655 50%,#0044cc 50%); color: #fff; }
-
-/* Flying M — very deep navy, light text */
-.card[data-col="Flying M"] { background: #00244A; border-color: #003d80; }
-.card[data-col="Flying M"]:hover { box-shadow: 0 4px 16px rgba(0,0,0,.4); border-color: #0066cc; }
-.card[data-col="Flying M"] .card-title { color: #d0e8ff; }
-.card[data-col="Flying M"] .card-notes { color: #80b0e0; }
-.card[data-col="Flying M"] .card-meta { color: #80b0e0; }
-.card[data-col="Flying M"] .card-delete { color: rgba(128,176,224,.4); }
-.card[data-col="Flying M"] .attach-chip { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); color: #a8ccf0; }
+/* Note colors by column */
+.card[data-col="Preflight"]       { --note: #cfe8fb; --note-edge: #b3d6f2; }
+.card[data-col="Enroute"]         { --note: #fff3a0; --note-edge: #f2df6b; }
+.card[data-col="Landed"]          { --note: #ccf2d4; --note-edge: #aee3ba; }
+.card[data-col="Holding Pattern"] { --note: #e6e6e3; --note-edge: #d2d2cd; }
+.card[data-col="Flying M"]        { --note: #e4dbf7; --note-edge: #cfc1ee; }
 
 /* Shared card internals */
 .card-top { display: flex; align-items: flex-start; gap: 6px; padding-right: 20px; margin-bottom: 4px; }
-.priority-label { font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; flex-shrink: 0; margin-top: 2px; padding-top: 1px; }
-.card-title { font-size: .88rem; font-weight: 500; line-height: 1.35; }
-.card-notes { font-size: .75rem; opacity: .8; margin-bottom: 4px; line-height: 1.3; white-space: pre-wrap; }
-.card-meta { font-size: .72rem; opacity: .8; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.priority-label { font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9a3b1b; flex-shrink: 0; margin-top: 2px; padding-top: 1px; }
+.card-title { font-size: .9rem; font-weight: 600; line-height: 1.35; color: #1d1d1d; }
+.card-notes { font-size: .76rem; color: #444; margin-bottom: 4px; line-height: 1.35; white-space: pre-wrap; }
+.card-meta { font-size: .72rem; color: #444; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.card-select { position: absolute; top: 8px; right: 30px; width: 16px; height: 16px; accent-color: var(--sky); cursor: pointer; }
+.archived-tag, .col-tag { font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; background: rgba(0,0,0,.08); color: #333; }
+.archived-tag { background: #5b4a2f; color: #fff6dd; }
 
-/* Due chips — readable on all card backgrounds */
+/* Due chips — readable on light notes */
 .due-chip { font-size: .68rem; padding: 1px 7px; border-radius: 10px; font-weight: 600; }
-.due-chip.upcoming  { background: rgba(255,255,255,.18); color: #fff; }
-.due-chip.soon      { background: rgba(255,200,0,.3); color: #ffe066; border: 1px solid rgba(255,200,0,.4); }
-.due-chip.today     { background: rgba(231,76,60,.4); color: #ffc0b0; border: 1px solid rgba(231,76,60,.5); }
-.due-chip.overdue   { background: rgba(192,57,43,.5); color: #ffc0b0; border: 1px solid rgba(192,57,43,.6); }
+.due-chip.upcoming  { background: rgba(0,0,0,.07); color: #333; }
+.due-chip.soon      { background: #ffe08a; color: #6b4a00; border: 1px solid #e6b800; }
+.due-chip.today     { background: #ffcdc4; color: #8a1f10; border: 1px solid #e0705e; }
+.due-chip.overdue   { background: #c0392b; color: #fff; border: 1px solid #a02a1e; }
 
 .card-attachments { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
-.attach-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; padding: 2px 7px; font-size: .68rem; cursor: pointer; transition: opacity .15s; }
+.attach-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; padding: 2px 7px; font-size: .68rem; cursor: pointer; transition: opacity .15s; background: rgba(0,0,0,.07); border: 1px solid rgba(0,0,0,.12); color: #222; }
 .attach-chip:hover { opacity: .8; }
 
-/* Badges — high contrast white text, same on all card colors */
+/* Badges */
 .badge { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: .68rem; font-weight: 600; letter-spacing: .03em; }
 .badge-harvey { background: #2563EB; color: #fff; }
-.badge-jolie  { background: #0d9e8e; color: #fff; }
-.badge-both   { background: linear-gradient(90deg,#0d9e8e 50%,#2563EB 50%); color: #fff; }
+.badge-jolie  { background: #0d8e80; color: #fff; }
+.badge-both   { background: linear-gradient(90deg,#0d8e80 50%,#2563EB 50%); color: #fff; }
 .badge-claude { background: #6d28d9; color: #fff; }
 
-.card-delete { position: absolute; top: 7px; right: 8px; background: none; border: none; font-size: 1rem; cursor: pointer; line-height: 1; padding: 0 2px; transition: color .15s; }
-.card-delete:hover { color: #ff8080 !important; }
+.card-delete { position: absolute; top: 6px; right: 8px; background: none; border: none; font-size: 1rem; cursor: pointer; line-height: 1; padding: 0 2px; transition: color .15s; color: rgba(0,0,0,.3); }
+.card-delete:hover { color: #c0392b; }
 
 /* ── Add card ── */
-.add-card-btn { width: 100%; margin: 0; padding: 7px; background: none; border: 1px dashed rgba(255,255,255,.18); border-radius: 7px; color: var(--mist); opacity: .6; cursor: pointer; font-size: .82rem; text-align: center; transition: opacity .15s, border-color .15s; }
+.add-card-btn { width: 100%; margin: 0; padding: 7px; background: none; border: 1px dashed rgba(9,31,46,.25); border-radius: 7px; color: var(--teal); opacity: .75; cursor: pointer; font-size: .82rem; text-align: center; transition: opacity .15s, border-color .15s; }
 .add-card-btn:hover { opacity: 1; border-color: var(--sky); }
-.add-card-form { margin: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; }
-.add-card-form input, .add-card-form select { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; color: var(--cream); padding: 7px 10px; font-size: .82rem; font-family: var(--font-body); outline: none; }
+.add-card-form { margin: 0 0 8px; display: flex; flex-direction: column; gap: 6px; }
+.add-card-form input, .add-card-form select { background: #fff; border: 1px solid rgba(9,31,46,.2); border-radius: 6px; color: var(--ink); padding: 7px 10px; font-size: .82rem; font-family: var(--font-body); outline: none; }
 .add-card-form input:focus, .add-card-form select:focus { border-color: var(--sky); }
-.add-card-form select option { background: var(--deep); }
 .add-card-form .form-row { display: flex; gap: 6px; }
 .add-card-form .btn-save { flex: 1; background: var(--sky); border: none; border-radius: 6px; color: var(--white); font-weight: 600; font-size: .82rem; padding: 7px; cursor: pointer; }
-.add-card-form .btn-cancel { background: rgba(255,255,255,.08); border: none; border-radius: 6px; color: var(--mist); font-size: .82rem; padding: 7px 12px; cursor: pointer; }
+.add-card-form .btn-cancel { background: rgba(9,31,46,.07); border: none; border-radius: 6px; color: var(--teal); font-size: .82rem; padding: 7px 12px; cursor: pointer; }
 
+/* ── Archive / search results view ── */
+#list-view { --wall: var(--paper); display: none; flex: 1; flex-direction: column; min-height: 0; padding: 18px 28px 18px; }
+#list-view.visible { display: flex; }
+.list-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.list-toolbar h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: .04em; color: var(--deep); margin-right: 8px; }
+.list-toolbar .hint { font-size: .78rem; color: #666; }
+.list-toolbar .spacer { flex: 1; }
+.tool-btn { background: #fff; border: 1px solid rgba(9,31,46,.25); color: var(--deep); border-radius: 6px; padding: 6px 12px; font-size: .8rem; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+.tool-btn:hover:not(:disabled) { border-color: var(--sky); background: rgba(40,128,190,.06); }
+.tool-btn:disabled { opacity: .4; cursor: default; }
+.tool-btn.primary { background: var(--sky); border-color: var(--sky); color: #fff; }
+.tool-btn.primary:hover:not(:disabled) { background: var(--teal); }
+.archive-results { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; align-content: start; padding: 6px 6px 24px; }
+.empty-note { color: #777; font-size: .9rem; padding: 30px 6px; }
 /* ── Edit Modal ── */
 #edit-modal { position: fixed; inset: 0; background: rgba(9,31,46,.85); display: flex; align-items: center; justify-content: center; z-index: 300; padding: 20px; }
 #edit-modal.hidden { display: none; }
@@ -189,29 +189,37 @@ body { height: 100vh; overflow: hidden; }
 .view-btn:hover:not(.active) { background: rgba(255,255,255,.08); }
 
 /* ── Calendar view ── */
-#calendar-view { display: none; padding: 16px 28px 28px; flex: 1; flex-direction: column; }
+#calendar-view { display: none; padding: 16px 28px 28px; flex: 1; flex-direction: column; overflow-y: auto; }
 #calendar-view.visible { display: flex; }
 .cal-nav { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-.cal-nav h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: .06em; color: var(--cream); min-width: 180px; text-align: center; }
-.cal-nav button { background: none; border: 1px solid rgba(255,255,255,.2); color: var(--mist); border-radius: 6px; padding: 4px 14px; cursor: pointer; font-size: .9rem; transition: background .15s; }
-.cal-nav button:hover { background: rgba(255,255,255,.08); }
+.cal-nav h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: .06em; color: var(--deep); min-width: 180px; text-align: center; }
+.cal-nav button { background: #fff; border: 1px solid rgba(9,31,46,.2); color: var(--deep); border-radius: 6px; padding: 4px 14px; cursor: pointer; font-size: .9rem; transition: background .15s; }
+.cal-nav button:hover { background: rgba(40,128,190,.08); }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; flex: 1; }
-.cal-dow { font-family: var(--font-display); font-size: 2.25rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mist); opacity: .6; text-align: center; padding: 4px 0 10px; }
-.cal-cell { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 6px; padding: 6px; min-height: 110px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
-.cal-cell.other-month { opacity: .35; }
-.cal-cell.today { border-color: var(--sky); background: rgba(40,128,190,.08); }
-.cal-day-num { font-size: 2.1rem; font-weight: 700; color: var(--mist); opacity: .7; margin-bottom: 3px; line-height: 1; }
+.cal-dow { font-family: var(--font-display); font-size: 2.25rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--teal); opacity: .6; text-align: center; padding: 4px 0 10px; }
+.cal-cell { background: #fff; border: 1px solid rgba(9,31,46,.08); border-radius: 6px; padding: 6px; min-height: 110px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+.cal-cell.other-month { opacity: .4; }
+.cal-cell.today { border-color: var(--sky); background: rgba(40,128,190,.07); }
+.cal-day-num { font-size: 2.1rem; font-weight: 700; color: var(--teal); opacity: .6; margin-bottom: 3px; line-height: 1; }
 .cal-cell.today .cal-day-num { color: var(--sky); opacity: 1; }
-.cal-item { border-radius: 3px; padding: 3px 5px; font-size: .62rem; font-weight: 500; cursor: pointer; overflow: hidden; line-height: 1.35; transition: opacity .15s; display: flex; flex-direction: column; gap: 1px; }
+.cal-item { border-radius: 2px; padding: 3px 5px; font-size: .62rem; font-weight: 500; cursor: pointer; overflow: hidden; line-height: 1.35; transition: opacity .15s; display: flex; flex-direction: column; gap: 1px; color: #222; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
 .cal-item:hover { opacity: .8; }
 .cal-item-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal-item-assignee { font-size: .58rem; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* Cal item colors match column */
-.cal-item[data-col="Preflight"]      { background: #174a7a; color: #c8e4f8; }
-.cal-item[data-col="Enroute"]        { background: #0a9aaa; color: #001a1e; }
-.cal-item[data-col="Landed"]         { background: #00612D; color: #a0f0c0; }
-.cal-item[data-col="Holding Pattern"]{ background: #787878; color: #f0f0f0; }
-.cal-item[data-col="Flying M"]       { background: #00244A; color: #a8ccf0; }
+.cal-item[data-col="Preflight"]      { background: #cfe8fb; }
+.cal-item[data-col="Enroute"]        { background: #fff3a0; }
+.cal-item[data-col="Landed"]         { background: #ccf2d4; }
+.cal-item[data-col="Holding Pattern"]{ background: #e6e6e3; }
+.cal-item[data-col="Flying M"]       { background: #e4dbf7; }
+
+/* ── Phones and small tablets ── */
+@media (max-width: 760px) {
+  header { padding: 10px 14px; gap: 10px; }
+  header .subtitle, #last-sync { display: none; }
+  .search-wrap { order: 10; width: 100%; }
+  #search-input { flex: 1; width: auto; }
+  #board, #list-view, #calendar-view { padding-left: 14px; padding-right: 14px; }
+}
 
 /* ── Toast / error / loading / auth ── */
 #toast { position: fixed; bottom: 24px; right: 24px; background: var(--deep); border: 1px solid var(--sky); color: var(--cream); padding: 10px 18px; border-radius: 8px; font-size: .82rem; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 999; }
@@ -251,11 +259,23 @@ body { height: 100vh; overflow: hidden; }
     <path d="M14 6L22 10V18L14 22L6 18V10L14 6Z" fill="#2880be" opacity=".5"/>
   </svg>
   <h1>J+H Ops Board</h1>
+  <a id="duet-btn" href="https://claude.ai/messages" title="Open Claude Duet">
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.2 6.6L21 9l-5.4 4.1L17.6 20 12 16.1 6.4 20l2-6.9L3 9l6.8-.4z"/></svg>
+    Claude Duet
+  </a>
   <span class="subtitle">Harvey · Jolie · Claude</span>
   <span id="last-sync"></span>
+  <div class="search-wrap">
+    <input type="search" id="search-input" placeholder="Search cards…" autocomplete="off">
+    <select id="search-scope" title="What to search">
+      <option value="all">All items</option>
+      <option value="archive">Archive only</option>
+    </select>
+  </div>
   <div class="view-toggle">
     <button class="view-btn active" id="btn-board" title="Board view">⬛</button>
     <button class="view-btn" id="btn-calendar" title="Calendar view">📅</button>
+    <button class="view-btn" id="btn-archive" title="Archive">🗄</button>
   </div>
   <button id="refresh-btn">↻ Refresh</button>
 </header>
@@ -276,7 +296,13 @@ body { height: 100vh; overflow: hidden; }
     <div class="add-card-footer"><button class="add-card-btn" data-col="Enroute">+ Add card</button></div>
   </div>
   <div class="column" id="col-landed" data-col="Landed">
-    <div class="col-header"><span class="col-dot landed"></span><h2>Landed</h2><span class="col-count" id="count-landed">0</span></div>
+    <div class="col-header"><span class="col-dot landed"></span><h2>Landed</h2><span class="col-count" id="count-landed">0</span>
+      <div class="col-tools">
+        <button class="col-tool" id="landed-select" title="Pick cards to archive">Select</button>
+        <button class="col-tool" id="landed-archive-sel" title="Archive the cards you picked" style="display:none" disabled>Archive 0</button>
+        <button class="col-tool" id="landed-archive-all" title="Archive every Landed card">Archive all</button>
+      </div>
+    </div>
     <div class="col-body">
       <div class="card-list" id="list-landed" data-col="Landed"></div>
     </div>
@@ -306,6 +332,19 @@ body { height: 100vh; overflow: hidden; }
     <button id="cal-next">›</button>
   </div>
   <div class="cal-grid" id="cal-grid"></div>
+</div>
+
+<!-- Archive and search results -->
+<div id="list-view">
+  <div class="list-toolbar">
+    <h2 id="list-title">Archive</h2>
+    <span class="hint" id="list-hint"></span>
+    <span class="spacer"></span>
+    <button class="tool-btn" id="list-select-all">Select all</button>
+    <button class="tool-btn primary" id="list-restore-sel" disabled>Un-archive selected</button>
+    <button class="tool-btn" id="list-restore-all">Un-archive all</button>
+  </div>
+  <div class="archive-results" id="list-results"></div>
 </div>
 
 <!-- Edit Modal -->
@@ -372,6 +411,7 @@ body { height: 100vh; overflow: hidden; }
     <div class="modal-actions">
       <button class="btn-primary" id="edit-save">Save</button>
       <button class="btn-secondary" id="edit-cancel">Cancel</button>
+      <button class="btn-secondary" id="edit-archive">Archive</button>
       <button class="btn-danger" id="edit-delete">Delete</button>
     </div>
   </div>
@@ -492,7 +532,7 @@ function renderBoard() {
   const listIds = { 'Preflight':'list-preflight', 'Enroute':'list-enroute', 'Landed':'list-landed', 'Holding Pattern':'list-holdingpattern', 'Flying M':'list-flyingm' };
   const countIds = { 'Preflight':'count-preflight', 'Enroute':'count-enroute', 'Landed':'count-landed', 'Holding Pattern':'count-holdingpattern', 'Flying M':'count-flyingm' };
   cols.forEach(col => {
-    const colCards = sortCards(cards.filter(c => c.column === col));
+    const colCards = sortCards(cards.filter(c => c.column === col && !c.archived));
     document.getElementById(countIds[col]).textContent = colCards.length;
     const list = document.getElementById(listIds[col]);
     list.innerHTML = '';
@@ -506,7 +546,10 @@ function renderBoard() {
       const p = card.priority || 'none';
       const priorityLabel = p !== 'none'
         ? `<span class="priority-label">${p.toUpperCase()}</span>` : '';
+      const selectable = selectMode && col === 'Landed';
+      if (selectable && selectedLanded.has(card.id)) el.classList.add('selected');
       el.innerHTML = `
+        ${selectable ? `<input type="checkbox" class="card-select" title="Pick for archiving" ${selectedLanded.has(card.id) ? 'checked' : ''}>` : ''}
         <button class="card-delete" data-id="${card.id}" title="Delete">×</button>
         <div class="card-top">
           ${priorityLabel}
@@ -522,6 +565,7 @@ function renderBoard() {
       `;
       el.addEventListener('click', e => {
         if (e.target.classList.contains('card-delete') || e.target.classList.contains('attach-chip')) return;
+        if (selectable) { toggleLandedSelection(card.id); return; }
         openEditModal(card.id);
       });
       el.addEventListener('dragstart', onDragStart);
@@ -533,8 +577,157 @@ function renderBoard() {
       list.appendChild(el);
     });
   });
+  updateLandedTools();
+  if (document.getElementById('list-view').classList.contains('visible')) renderListView();
   document.getElementById('last-sync').textContent = 'Updated ' + new Date().toLocaleTimeString();
 }
+
+// ── Archive ───────────────────────────────────────────────────────────────────
+// A card is archived by setting archived:true (and archivedAt) through the
+// existing PATCH route. Archived cards stay in the data; the board hides them.
+let selectMode = false;
+const selectedLanded = new Set();
+const selectedArchived = new Set();
+
+async function setArchived(ids, archived) {
+  ids = ids.filter(id => cards.some(c => c.id === id));
+  if (!ids.length) return;
+  const stamp = archived ? new Date().toISOString() : '';
+  const before = new Map(ids.map(id => { const c = cards.find(x => x.id === id); return [id, { archived: c.archived, archivedAt: c.archivedAt }]; }));
+  ids.forEach(id => { const c = cards.find(x => x.id === id); c.archived = archived; c.archivedAt = stamp; });
+  renderBoard();
+  const results = await Promise.allSettled(ids.map(id =>
+    apiFetch(`/cards/${id}`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ archived, archivedAt: stamp }) })));
+  const failed = ids.filter((id, i) => results[i].status === 'rejected');
+  failed.forEach(id => { const c = cards.find(x => x.id === id); Object.assign(c, before.get(id)); });
+  if (failed.length) { renderBoard(); showError(`${failed.length} card(s) could not be ${archived ? 'archived' : 'un-archived'}. Try again.`); }
+  const ok = ids.length - failed.length;
+  if (ok) toast(`${ok} card${ok === 1 ? '' : 's'} ${archived ? 'archived' : 'un-archived'}.`);
+}
+
+function landedActive() { return cards.filter(c => c.column === 'Landed' && !c.archived); }
+function toggleLandedSelection(id) {
+  if (selectedLanded.has(id)) selectedLanded.delete(id); else selectedLanded.add(id);
+  renderBoard();
+}
+function updateLandedTools() {
+  const active = landedActive();
+  [...selectedLanded].forEach(id => { if (!active.some(c => c.id === id)) selectedLanded.delete(id); });
+  const selBtn = document.getElementById('landed-select');
+  const archSel = document.getElementById('landed-archive-sel');
+  const archAll = document.getElementById('landed-archive-all');
+  selBtn.textContent = selectMode ? 'Done' : 'Select';
+  selBtn.classList.toggle('on', selectMode);
+  archSel.style.display = selectMode ? '' : 'none';
+  archSel.textContent = `Archive ${selectedLanded.size}`;
+  archSel.disabled = selectedLanded.size === 0;
+  archAll.style.display = selectMode ? 'none' : '';
+  archAll.disabled = active.length === 0;
+  selBtn.disabled = active.length === 0 && !selectMode;
+}
+document.getElementById('landed-select').addEventListener('click', () => {
+  selectMode = !selectMode; selectedLanded.clear(); renderBoard();
+});
+document.getElementById('landed-archive-sel').addEventListener('click', async () => {
+  const ids = [...selectedLanded];
+  if (!ids.length) return;
+  selectedLanded.clear(); selectMode = false;
+  await setArchived(ids, true);
+});
+document.getElementById('landed-archive-all').addEventListener('click', async () => {
+  const ids = landedActive().map(c => c.id);
+  if (!ids.length) return;
+  if (!confirm(`Archive all ${ids.length} Landed card${ids.length === 1 ? '' : 's'}? You can un-archive them later.`)) return;
+  await setArchived(ids, true);
+});
+
+// ── Archive and search view ───────────────────────────────────────────────────
+function searchText(c) {
+  return [c.title, c.notes, c.project, c.assignee, c.column, c.priority,
+          ...(c.attachments || []).map(a => a.name)].join(' ').toLowerCase();
+}
+function listViewCards() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const scope = document.getElementById('search-scope').value;
+  let pool = (scope === 'archive' || !q) ? cards.filter(c => c.archived) : cards;
+  if (q) { const terms = q.split(/\s+/); pool = pool.filter(c => { const t = searchText(c); return terms.every(w => t.includes(w)); }); }
+  return [...pool].sort((a, b) => {
+    if (!!a.archived !== !!b.archived) return a.archived ? 1 : -1;
+    return new Date(b.archivedAt || b.created || 0) - new Date(a.archivedAt || a.created || 0);
+  });
+}
+function renderListView() {
+  const q = document.getElementById('search-input').value.trim();
+  const scope = document.getElementById('search-scope').value;
+  const results = listViewCards();
+  const archivedInView = results.filter(c => c.archived);
+  [...selectedArchived].forEach(id => { if (!archivedInView.some(c => c.id === id)) selectedArchived.delete(id); });
+
+  document.getElementById('list-title').textContent = q ? 'Search results' : 'Archive';
+  document.getElementById('list-hint').textContent = q
+    ? `${results.length} match${results.length === 1 ? '' : 'es'} in ${scope === 'archive' ? 'the archive' : 'all items'}`
+    : `${results.length} archived card${results.length === 1 ? '' : 's'}`;
+  document.getElementById('list-select-all').textContent =
+    archivedInView.length && archivedInView.every(c => selectedArchived.has(c.id)) ? 'Clear selection' : 'Select all';
+  document.getElementById('list-select-all').disabled = archivedInView.length === 0;
+  document.getElementById('list-restore-sel').disabled = selectedArchived.size === 0;
+  document.getElementById('list-restore-sel').textContent = `Un-archive selected (${selectedArchived.size})`;
+  document.getElementById('list-restore-all').disabled = archivedInView.length === 0;
+  document.getElementById('list-restore-all').textContent = q ? 'Un-archive all shown' : 'Un-archive all';
+
+  const box = document.getElementById('list-results');
+  box.innerHTML = '';
+  if (!results.length) {
+    box.innerHTML = `<div class="empty-note">${q ? 'No cards match that search.' : 'Nothing is archived yet. Archive cards from the Landed column.'}</div>`;
+    return;
+  }
+  results.forEach(card => {
+    const el = document.createElement('div');
+    el.className = 'card'; el.dataset.id = card.id; el.dataset.col = card.column;
+    if (selectedArchived.has(card.id)) el.classList.add('selected');
+    const p = card.priority || 'none';
+    const when = card.archivedAt ? new Date(card.archivedAt).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : '';
+    el.innerHTML = `
+      ${card.archived ? `<input type="checkbox" class="card-select" style="right:10px" title="Pick to un-archive" ${selectedArchived.has(card.id) ? 'checked' : ''}>` : ''}
+      <div class="card-top" style="padding-right:${card.archived ? 22 : 0}px">
+        ${p !== 'none' ? `<span class="priority-label">${p.toUpperCase()}</span>` : ''}
+        <div class="card-title">${escHtml(card.title)}</div>
+      </div>
+      ${card.notes ? `<div class="card-notes">${escHtml(card.notes)}</div>` : ''}
+      <div class="card-meta">
+        ${badgeHTML(card.assignee)}
+        ${card.project ? `<span>${escHtml(card.project)}</span>` : ''}
+        <span class="col-tag">${escHtml(card.column)}</span>
+        ${card.archived ? `<span class="archived-tag">Archived${when ? ' ' + escHtml(when) : ''}</span>` : ''}
+      </div>`;
+    const cb = el.querySelector('.card-select');
+    if (cb) cb.addEventListener('click', e => {
+      e.stopPropagation();
+      if (cb.checked) selectedArchived.add(card.id); else selectedArchived.delete(card.id);
+      renderListView();
+    });
+    el.addEventListener('click', () => openEditModal(card.id));
+    box.appendChild(el);
+  });
+}
+document.getElementById('list-select-all').addEventListener('click', () => {
+  const archivedInView = listViewCards().filter(c => c.archived);
+  const all = archivedInView.every(c => selectedArchived.has(c.id));
+  selectedArchived.clear();
+  if (!all) archivedInView.forEach(c => selectedArchived.add(c.id));
+  renderListView();
+});
+document.getElementById('list-restore-sel').addEventListener('click', async () => {
+  const ids = [...selectedArchived]; selectedArchived.clear();
+  await setArchived(ids, false);
+});
+document.getElementById('list-restore-all').addEventListener('click', async () => {
+  const ids = listViewCards().filter(c => c.archived).map(c => c.id);
+  if (!ids.length) return;
+  if (!confirm(`Un-archive ${ids.length} card${ids.length === 1 ? '' : 's'}? They go back to their columns on the board.`)) return;
+  selectedArchived.clear();
+  await setArchived(ids, false);
+});
 
 // ── Edit modal ────────────────────────────────────────────────────────────────
 function openEditModal(id) {
@@ -548,6 +741,9 @@ function openEditModal(id) {
   document.getElementById('edit-project').value  = card.project || '';
   document.getElementById('edit-notes').value    = card.notes || '';
   renderAttachList(card.attachments || []);
+  const archBtn = document.getElementById('edit-archive');
+  archBtn.textContent = card.archived ? 'Un-archive' : 'Archive';
+  archBtn.style.display = (card.archived || card.column === 'Landed') ? '' : 'none';
   document.getElementById('upload-progress').textContent = '';
   document.getElementById('edit-modal').classList.remove('hidden');
   document.getElementById('edit-title').focus();
@@ -584,6 +780,12 @@ document.getElementById('edit-save').addEventListener('click', async () => {
   await saveCard(editingId, updates); closeEditModal();
 });
 document.getElementById('edit-cancel').addEventListener('click', closeEditModal);
+document.getElementById('edit-archive').addEventListener('click', async () => {
+  if (!editingId) return;
+  const card = cards.find(c => c.id === editingId); if (!card) return;
+  const id = editingId; closeEditModal();
+  await setArchived([id], !card.archived);
+});
 document.getElementById('edit-delete').addEventListener('click', async () => {
   if (!editingId) return;
   if (confirm('Delete this card?')) { await deleteCard(editingId); closeEditModal(); }
@@ -739,7 +941,7 @@ function renderCalendar() {
   // Build lookup: date string -> cards
   const byDate = {};
   cards.forEach(c => {
-    if (!c.dueDate || c.dueDate === '') return;
+    if (c.archived || !c.dueDate || c.dueDate === '') return;
     byDate[c.dueDate] = byDate[c.dueDate] || [];
     byDate[c.dueDate].push(c);
   });
@@ -806,17 +1008,61 @@ document.getElementById('cal-next').addEventListener('click', () => {
 // ── View toggle ───────────────────────────────────────────────────────────────
 const boardView = document.getElementById('board');
 const calView   = document.getElementById('calendar-view');
+const listView  = document.getElementById('list-view');
 const btnBoard  = document.getElementById('btn-board');
 const btnCal    = document.getElementById('btn-calendar');
+const btnArch   = document.getElementById('btn-archive');
+let currentView = 'board';
 
-btnBoard.addEventListener('click', () => {
-  boardView.style.display = ''; calView.classList.remove('visible');
-  btnBoard.classList.add('active'); btnCal.classList.remove('active');
-});
-btnCal.addEventListener('click', () => {
-  boardView.style.display = 'none'; calView.classList.add('visible');
-  btnCal.classList.add('active'); btnBoard.classList.remove('active');
-  renderCalendar();
+function showView(v) {
+  currentView = v;
+  boardView.style.display = v === 'board' ? '' : 'none';
+  calView.classList.toggle('visible', v === 'calendar');
+  listView.classList.toggle('visible', v === 'list');
+  btnBoard.classList.toggle('active', v === 'board');
+  btnCal.classList.toggle('active', v === 'calendar');
+  btnArch.classList.toggle('active', v === 'list');
+  if (v === 'calendar') renderCalendar();
+  if (v === 'list') renderListView();
+}
+let viewBeforeSearch = 'board';
+btnBoard.addEventListener('click', () => { clearSearch(); showView('board'); });
+btnCal.addEventListener('click', () => { clearSearch(); showView('calendar'); });
+btnArch.addEventListener('click', () => { clearSearch(); selectedArchived.clear(); showView('list'); });
+
+// ── Search ────────────────────────────────────────────────────────────────────
+const searchInput = document.getElementById('search-input');
+const searchScope = document.getElementById('search-scope');
+function clearSearch() { searchInput.value = ''; }
+function onSearchChange() {
+  const q = searchInput.value.trim();
+  if (q || searchScope.value === 'archive') {
+    if (currentView !== 'list') viewBeforeSearch = currentView;
+    showView('list');
+  } else if (currentView === 'list' && viewBeforeSearch !== 'list') {
+    showView(viewBeforeSearch);
+  } else if (currentView === 'list') {
+    renderListView();
+  }
+}
+searchInput.addEventListener('input', onSearchChange);
+searchScope.addEventListener('change', onSearchChange);
+searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') { clearSearch(); onSearchChange(); searchInput.blur(); } });
+
+// ── Claude Duet button ────────────────────────────────────────────────────────
+// Computers: claude://claude.ai/new opens the Claude desktop app (Anthropic help
+// article "Open Claude Desktop with a link"). iPhone/iPad/Android: the button's
+// https link goes to Claude Duet; the phone may hand it to the app if installed.
+function isMobileOrTablet() {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod|Android/i.test(ua)) return true;
+  // iPadOS reports itself as a Mac; a touch screen gives it away.
+  return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+}
+document.getElementById('duet-btn').addEventListener('click', e => {
+  if (isMobileOrTablet()) return; // follow the normal https link
+  e.preventDefault();
+  window.location.href = 'claude://claude.ai/new';
 });
 
 // ── Auth ──────────────────────────────────────────────────────────────────────
