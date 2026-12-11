@@ -1,0 +1,4 @@
+/show/*
+  X-Robots-Tag: noindex, nofollow
+/show
+  X-Robots-Tag: noindex, nofollow
