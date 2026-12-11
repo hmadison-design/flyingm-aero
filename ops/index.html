@@ -45,7 +45,7 @@ header .subtitle { font-size: .8rem; color: var(--mist); opacity: .7; margin-lef
 #search-scope option { background: var(--deep); }
 
 /* ── Board — full viewport height, columns scroll independently ── */
-body { height: 100vh; overflow: hidden; }
+body { height: 100vh; height: 100dvh; overflow: hidden; }
 #board { display: flex; gap: 18px; padding: 18px 28px 18px; flex: 1; align-items: stretch; overflow-x: auto; height: 0; /* flex child fills remaining height */ }
 .column { --wall: #efebe1; flex: 1; min-width: 270px; max-width: 360px; background: var(--wall); border-radius: 10px; border: 1px solid rgba(9,31,46,.08); display: flex; flex-direction: column; min-height: 0; }
 .col-header { padding: 12px 14px 10px; border-bottom: 1px solid rgba(9,31,46,.08); display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
@@ -212,14 +212,73 @@ body { height: 100vh; overflow: hidden; }
 .cal-item[data-col="Holding Pattern"]{ background: #e6e6e3; }
 .cal-item[data-col="Flying M"]       { background: #e4dbf7; }
 
-/* ── Phones and small tablets ── */
-@media (max-width: 760px) {
-  header { padding: 10px 14px; gap: 10px; }
-  header .subtitle, #last-sync { display: none; }
-  .search-wrap { order: 10; width: 100%; }
-  #search-input { flex: 1; width: auto; }
-  #board, #list-view, #calendar-view { padding-left: 14px; padding-right: 14px; }
-}
+/* ── Column tabs (phone only) and calendar agenda (phone only) ── */
+#col-tabs { display: none; }
+#cal-agenda { display: none; }
+
+/* ── Touch screens (phones and tablets) ── */
+html.touch .card:hover { top: 0; box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 3px 6px rgba(0,0,0,.08); }
+html.touch .card-delete { font-size: 1.25rem; padding: 4px 8px; top: 2px; right: 2px; }
+html.touch .card-select { width: 22px; height: 22px; right: 36px; }
+html.touch .col-tool, html.touch .view-btn, html.touch #refresh-btn { min-height: 34px; }
+html.touch .modal-field input, html.touch .modal-field select, html.touch .modal-field textarea,
+html.touch .add-card-form input, html.touch .add-card-form select, html.touch #search-input { font-size: 16px; } /* stops iOS zooming in on tap */
+
+/* ── Tablet (iPad and similar) ── */
+html.tablet header { padding: 10px 18px; gap: 12px; }
+html.tablet header .subtitle { display: none; }
+html.tablet #board { gap: 14px; padding: 14px 18px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+html.tablet .column { min-width: 300px; max-width: none; flex: 0 0 calc((100% - 28px) / 3); scroll-snap-align: start; }
+html.tablet.portrait .column { flex-basis: calc((100% - 14px) / 2); }
+html.tablet #list-view, html.tablet #calendar-view { padding: 14px 18px; }
+html.tablet .cal-dow { font-size: 1.3rem; }
+html.tablet .cal-day-num { font-size: 1.4rem; }
+html.tablet .cal-cell { min-height: 90px; }
+html.tablet .cal-item { font-size: .7rem; }
+html.tablet .archive-results { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+/* ── Phone ── */
+html.phone header { padding: 8px 12px 10px; gap: 8px; }
+html.phone header h1 { font-size: 1.25rem; }
+html.phone header .subtitle, html.phone #last-sync { display: none; }
+html.phone #duet-btn { width: 34px; height: 34px; margin-left: 2px; }
+html.phone .view-toggle { margin-left: auto; }
+html.phone #refresh-btn { padding: 4px 10px; font-size: 0; }
+html.phone #refresh-btn::before { content: '↻'; font-size: 1rem; }
+html.phone .search-wrap { order: 10; width: 100%; }
+html.phone #search-input { flex: 1; width: auto; }
+html.phone #col-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px 2px; flex-shrink: 0; scrollbar-width: none; }
+html.phone #col-tabs::-webkit-scrollbar { display: none; }
+html.phone .col-tab { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid rgba(9,31,46,.15); border-radius: 18px; padding: 7px 12px; font-family: var(--font-display); font-size: .95rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--deep); cursor: pointer; }
+html.phone .col-tab.active { background: var(--deep); border-color: var(--deep); color: var(--cream); }
+html.phone .col-tab .n { font-family: var(--font-body); font-size: .7rem; background: rgba(9,31,46,.08); border-radius: 10px; padding: 0 6px; }
+html.phone .col-tab.active .n { background: rgba(255,255,255,.2); }
+html.phone #board { padding: 8px 12px 12px; gap: 0; overflow-x: hidden; }
+html.phone .column { display: none; min-width: 0; max-width: none; flex: 1 1 100%; }
+html.phone .column.active { display: flex; }
+html.phone .card-list { padding: 12px 10px 18px; }
+html.phone #list-view { padding: 12px; }
+html.phone .list-toolbar h2 { font-size: 1.2rem; }
+html.phone .list-toolbar .spacer { display: none; }
+html.phone .list-toolbar .hint { width: 100%; order: 1; }
+html.phone .list-toolbar .tool-btn { order: 2; flex: 1; padding: 8px 6px; font-size: .75rem; }
+html.phone .archive-results { grid-template-columns: 1fr; gap: 16px; }
+html.phone #calendar-view { padding: 12px; }
+html.phone .cal-nav { justify-content: space-between; }
+html.phone .cal-nav h2 { min-width: 0; font-size: 1.15rem; }
+html.phone .cal-grid { display: none; }
+html.phone #cal-agenda { display: flex; flex-direction: column; gap: 14px; padding-bottom: 20px; }
+.agenda-day h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+.agenda-day.today h3 { color: var(--sky); }
+.agenda-day.past h3 { color: #a0522d; }
+.agenda-day .card { margin-bottom: 10px; }
+html.phone .modal-box { padding: 18px 16px; max-height: 92vh; max-height: 92dvh; border-radius: 10px; }
+html.phone #edit-modal { padding: 10px; align-items: flex-end; }
+html.phone .modal-row { flex-direction: column; gap: 14px; }
+html.phone .modal-actions { flex-wrap: wrap; }
+html.phone .modal-actions .btn-primary { flex-basis: 100%; }
+html.phone .modal-actions .btn-secondary, html.phone .modal-actions .btn-danger { flex: 1; }
+html.phone #toast { left: 12px; right: 12px; bottom: 16px; text-align: center; }
 
 /* ── Toast / error / loading / auth ── */
 #toast { position: fixed; bottom: 24px; right: 24px; background: var(--deep); border: 1px solid var(--sky); color: var(--cream); padding: 10px 18px; border-radius: 8px; font-size: .82rem; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 999; }
@@ -279,6 +338,14 @@ body { height: 100vh; overflow: hidden; }
   <button id="refresh-btn">↻ Refresh</button>
 </header>
 
+<nav id="col-tabs" aria-label="Columns">
+  <button class="col-tab active" data-col="Preflight">Preflight <span class="n" data-count="Preflight">0</span></button>
+  <button class="col-tab" data-col="Enroute">Enroute <span class="n" data-count="Enroute">0</span></button>
+  <button class="col-tab" data-col="Landed">Landed <span class="n" data-count="Landed">0</span></button>
+  <button class="col-tab" data-col="Holding Pattern">Holding <span class="n" data-count="Holding Pattern">0</span></button>
+  <button class="col-tab" data-col="Flying M">Flying M <span class="n" data-count="Flying M">0</span></button>
+</nav>
+
 <div id="board">
   <div class="column" id="col-preflight" data-col="Preflight">
     <div class="col-header"><span class="col-dot preflight"></span><h2>Preflight</h2><span class="col-count" id="count-preflight">0</span></div>
@@ -331,6 +398,7 @@ body { height: 100vh; overflow: hidden; }
     <button id="cal-next">›</button>
   </div>
   <div class="cal-grid" id="cal-grid"></div>
+  <div id="cal-agenda"></div>
 </div>
 
 <!-- Archive and search results -->
@@ -419,6 +487,37 @@ body { height: 100vh; overflow: hidden; }
 <div id="toast"></div>
 
 <script>
+// ── Device detection: phone, tablet or computer ──────────────────────────────
+// Sets classes on <html> that switch the layout: phone (one column at a time
+// with tabs, agenda-style calendar), tablet (2-3 columns that snap when
+// swiped) or desktop (the full board). Re-checked on rotate and resize.
+function detectDevice() {
+  const ua = navigator.userAgent;
+  const iPadOS = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  const touch = window.matchMedia('(pointer: coarse)').matches || iPadOS || /iPhone|iPad|iPod|Android/i.test(ua);
+  const w = window.innerWidth;
+  const shortSide = Math.min(screen.width, screen.height);
+  let device = 'desktop';
+  if (w < 600 || (touch && shortSide < 600) || /iPhone|iPod/.test(ua) || (/Android/.test(ua) && /Mobile/.test(ua))) device = 'phone';
+  else if (touch || w < 900) device = 'tablet';
+  const root = document.documentElement;
+  const changed = !root.classList.contains(device);
+  root.classList.remove('phone', 'tablet', 'desktop');
+  root.classList.add(device);
+  root.classList.toggle('touch', touch);
+  root.classList.toggle('portrait', window.innerHeight > w);
+  return changed;
+}
+detectDevice();
+function isPhone() { return document.documentElement.classList.contains('phone'); }
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (detectDevice() && typeof currentView !== 'undefined' && currentView === 'calendar') renderCalendar();
+  }, 150);
+});
+
 const API = 'https://ops-board-api.hmadison.workers.dev';
 const BOARD_PIN_HASH = '2487f9c182cb560bfb4378c513da675808a037cef01d1e82f17093d345c5c58d';
 const SESSION_KEY = 'ops_session';
@@ -533,6 +632,8 @@ function renderBoard() {
   cols.forEach(col => {
     const colCards = sortCards(cards.filter(c => c.column === col && !c.archived));
     document.getElementById(countIds[col]).textContent = colCards.length;
+    const tabCount = document.querySelector(`#col-tabs [data-count="${col}"]`);
+    if (tabCount) tabCount.textContent = colCards.length;
     const list = document.getElementById(listIds[col]);
     list.innerHTML = '';
     colCards.forEach(card => {
@@ -900,6 +1001,19 @@ document.querySelectorAll('.add-card-btn').forEach(btn => {
 
 document.getElementById('refresh-btn').addEventListener('click', fetchCards);
 
+// ── Phone column tabs ─────────────────────────────────────────────────────────
+let activeCol = localStorage.getItem('ops_active_col') || 'Preflight';
+function setActiveCol(col) {
+  activeCol = col;
+  try { localStorage.setItem('ops_active_col', col); } catch (e) {}
+  document.querySelectorAll('#board .column').forEach(c => c.classList.toggle('active', c.dataset.col === col));
+  document.querySelectorAll('#col-tabs .col-tab').forEach(t => t.classList.toggle('active', t.dataset.col === col));
+  const tab = document.querySelector(`#col-tabs .col-tab[data-col="${col}"]`);
+  if (tab && tab.scrollIntoView) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+document.querySelectorAll('#col-tabs .col-tab').forEach(t => t.addEventListener('click', () => setActiveCol(t.dataset.col)));
+setActiveCol(document.querySelector(`#board .column[data-col="${activeCol}"]`) ? activeCol : 'Preflight');
+
 // ── Calendar view ─────────────────────────────────────────────────────────────
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth(); // 0-based
@@ -919,8 +1033,39 @@ function assigneeShort(a) {
   return a;
 }
 
+function renderAgenda() {
+  const box = document.getElementById('cal-agenda');
+  box.innerHTML = '';
+  const prefix = `${calYear}-${String(calMonth+1).padStart(2,'0')}-`;
+  const byDate = {};
+  cards.forEach(c => {
+    if (c.archived || !c.dueDate || !c.dueDate.startsWith(prefix)) return;
+    (byDate[c.dueDate] = byDate[c.dueDate] || []).push(c);
+  });
+  const dates = Object.keys(byDate).sort();
+  if (!dates.length) { box.innerHTML = '<div class="empty-note">Nothing is due this month.</div>'; return; }
+  const todayStr = new Date().toLocaleDateString('en-CA');
+  dates.forEach(d => {
+    const day = document.createElement('div');
+    day.className = 'agenda-day' + (d === todayStr ? ' today' : d < todayStr ? ' past' : '');
+    const label = new Date(d + 'T00:00:00').toLocaleDateString('en-US', { weekday:'long', month:'short', day:'numeric' });
+    day.innerHTML = `<h3>${d === todayStr ? 'Today, ' : ''}${escHtml(label)}</h3>`;
+    sortCards(byDate[d]).forEach(c => {
+      const el = document.createElement('div');
+      el.className = 'card'; el.dataset.col = c.column;
+      el.innerHTML = `
+        <div class="card-top"><div class="card-title">${escHtml(c.title)}</div></div>
+        <div class="card-meta">${badgeHTML(c.assignee)}${c.project ? `<span>${escHtml(c.project)}</span>` : ''}<span class="col-tag">${escHtml(c.column)}</span></div>`;
+      el.addEventListener('click', () => openEditModal(c.id));
+      day.appendChild(el);
+    });
+    box.appendChild(day);
+  });
+}
+
 function renderCalendar() {
   document.getElementById('cal-title').textContent = `${MONTHS[calMonth]} ${calYear}`;
+  if (isPhone()) { renderAgenda(); return; }
   const grid = document.getElementById('cal-grid');
   grid.innerHTML = '';
 
