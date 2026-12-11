@@ -29,9 +29,10 @@ body { font-family: var(--font-body); background: var(--paper); color: var(--ink
 /* ── Header ── */
 header { background: var(--deep); border-bottom: 2px solid var(--sky); padding: 12px 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 header h1 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: .04em; color: var(--cream); }
-#duet-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9px; overflow: hidden; flex-shrink: 0; margin-left: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .15s, box-shadow .15s; }
-#duet-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.4); }
-#duet-btn img { width: 100%; height: 100%; display: block; }
+.ai-links { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; }
+.ai-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9px; overflow: hidden; flex-shrink: 0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .15s, box-shadow .15s; }
+.ai-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.4); }
+.ai-btn img { width: 100%; height: 100%; display: block; }
 header .subtitle { font-size: .8rem; color: var(--mist); opacity: .7; margin-left: auto; }
 #last-sync { font-size: .75rem; color: var(--mist); opacity: .6; }
 #refresh-btn { background: none; border: 1px solid var(--sky); color: var(--mist); border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: .78rem; transition: background .15s; }
@@ -241,7 +242,8 @@ html.tablet .archive-results { grid-template-columns: repeat(auto-fill, minmax(2
 html.phone header { padding: 8px 12px 10px; gap: 8px; }
 html.phone header h1 { font-size: 1.25rem; }
 html.phone header .subtitle, html.phone #last-sync { display: none; }
-html.phone #duet-btn { width: 34px; height: 34px; margin-left: 2px; }
+html.phone .ai-links { gap: 6px; margin-left: 2px; }
+html.phone .ai-btn { width: 32px; height: 32px; border-radius: 7px; }
 html.phone .view-toggle { margin-left: auto; }
 html.phone #refresh-btn { padding: 4px 10px; font-size: 0; }
 html.phone #refresh-btn::before { content: '↻'; font-size: 1rem; }
@@ -318,9 +320,20 @@ html.phone #toast { left: 12px; right: 12px; bottom: 16px; text-align: center; }
     <path d="M14 6L22 10V18L14 22L6 18V10L14 6Z" fill="#2880be" opacity=".5"/>
   </svg>
   <h1>J+H Ops Board</h1>
-  <a id="duet-btn" href="https://claude.ai/messages" title="Open Claude Duet" aria-label="Open Claude Duet">
-    <img src="/ops/claude-logo.png" alt="Claude">
-  </a>
+  <div class="ai-links">
+    <a id="duet-btn" class="ai-btn" href="https://claude.ai/messages" title="Open Claude" aria-label="Open Claude">
+      <img src="/ops/claude-logo.png" alt="Claude">
+    </a>
+    <a id="chatgpt-btn" class="ai-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Open ChatGPT" aria-label="Open ChatGPT">
+      <img src="/ops/chatgpt-logo.png" alt="ChatGPT">
+    </a>
+    <a id="gemini-btn" class="ai-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Open Gemini" aria-label="Open Gemini">
+      <img src="/ops/gemini-logo.png" alt="Gemini">
+    </a>
+    <a id="plurilog-btn" class="ai-btn" href="https://plurilogai.com/dashboard" target="_blank" rel="noopener" title="Open Plurilog" aria-label="Open Plurilog">
+      <img src="/ops/plurilog-logo.png" alt="Plurilog">
+    </a>
+  </div>
   <span class="subtitle">Harvey · Jolie · Claude</span>
   <span id="last-sync"></span>
   <div class="search-wrap">
@@ -1208,6 +1221,31 @@ document.getElementById('duet-btn').addEventListener('click', e => {
   e.preventDefault();
   window.location.href = 'claude://claude.ai/new';
 });
+
+// ── ChatGPT and Gemini buttons ────────────────────────────────────────────────
+// Try the app first; if the page is still in front a moment later (no app
+// took over), open the website instead.
+function openAppOrWeb(appUrl, webUrl) {
+  let leftPage = false;
+  const mark = () => { leftPage = true; };
+  window.addEventListener('blur', mark, { once: true });
+  document.addEventListener('visibilitychange', mark, { once: true });
+  window.location.href = appUrl;
+  setTimeout(() => {
+    window.removeEventListener('blur', mark);
+    document.removeEventListener('visibilitychange', mark);
+    if (leftPage || document.visibilityState !== 'visible') return;
+    if (isMobileOrTablet()) window.location.href = webUrl;
+    else window.open(webUrl, '_blank', 'noopener');
+  }, 1600);
+}
+// ChatGPT: chatgpt:// opens the ChatGPT app where installed (iPhone, iPad, Mac).
+document.getElementById('chatgpt-btn').addEventListener('click', e => {
+  e.preventDefault();
+  openAppOrWeb('chatgpt://chatgpt.com/', 'https://chatgpt.com/');
+});
+// Gemini: phones and tablets follow the https link, which the Gemini app can
+// claim if installed. Computers have no Gemini app, so the website opens.
 
 // ── Auth ──────────────────────────────────────────────────────────────────────
 async function init() {
