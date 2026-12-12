@@ -887,19 +887,19 @@
 <section class="hero" id="next">
   <div class="container hero-grid">
     <div>
-      <span class="kicker"><span class="dot"></span><span id="ost-countdown" data-air="2027-01-13T19:00:00-06:00" data-ep="13">Next Episode · January 13</span></span>
-      <h1>The Task You Meant to Finish</h1>
-      <p class="episode-title">Episode 13 · Why good aviators forget.</p>
-      <p class="lead" style="margin-top: 14px;">Pilots, controllers and maintainers routinely suspend one task to deal with another — then have to remember to come back. Join Jolie &amp; Harvey live as they explore prospective memory, the brain’s ability to carry an intention forward, and why it fails even for good aviators.</p>
+      <span class="kicker"><span class="dot"></span><span id="ost-countdown" data-air="" data-ep=""></span></span>
+      <h1 id="hero-title"></h1>
+      <p class="episode-title" id="hero-tagline"></p>
+      <p class="lead" id="hero-summary" style="margin-top: 14px;"></p>
 
       <div class="hero-meta">
         <div class="meta-item">
           <span class="label">Airs</span>
-          <span class="value">Wed, Jan 13, 2027</span>
+          <span class="value" id="hero-date"></span>
         </div>
         <div class="meta-item">
           <span class="label">Time</span>
-          <span class="value">7:00 PM CST</span>
+          <span class="value" id="hero-time"></span>
         </div>
         <div class="meta-item">
           <span class="label">Credit</span>
@@ -908,7 +908,7 @@
       </div>
 
       <div class="hero-ctas">
-        <a href="#" data-watch="/13" target="_blank" rel="noopener" class="btn btn-primary">▶  Watch Live</a>
+        <a href="#" id="hero-watch" class="btn btn-primary">▶  Watch Live</a>
         <a href="#newsletter" class="btn btn-teal">🔔  Remind Me Before Air</a>
         <a href="#archives" class="btn btn-outline">Catch Up First</a>
       </div>
@@ -951,20 +951,7 @@
       <h2>Coming Up</h2>
       <p>Live on the second Wednesday of each month at 7:00 PM Central. Tap an episode to get a reminder before it airs.</p>
     </div>
-    <div class="upcoming-scroller" style="grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center;">
-      <a href="#newsletter" class="upcoming-card">
-        <span class="ep">Episode 13 · Up Next</span>
-        <span class="date">Jan 13, 2027</span>
-        <span class="title">The Task You Meant to Finish: Why Good Aviators Forget</span>
-        <span class="reminder">🔔  Remind me</span>
-      </a>
-      <a href="#newsletter" class="upcoming-card">
-        <span class="ep">Episode 14</span>
-        <span class="date">Feb 10, 2027</span>
-        <span class="title">When the Unexpected Hijacks the Brain: Startle, Surprise, and Recovery</span>
-        <span class="reminder">🔔  Remind me</span>
-      </a>
-    </div>
+    <div class="upcoming-scroller" id="upcoming-list" style="grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center;"></div>
   </div>
 </section>
 
@@ -977,218 +964,7 @@
       <p>Every episode is built on peer-reviewed research and packaged with free WINGS / AMT / IA credit. Watch the full program, or grab the audio-only podcast episode on your platform of choice.</p>
     </div>
 
-    <div class="archives-grid">
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep12.jpg" alt="Episode 12 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 12 · DEC 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“The Most Dangerous Thought in Aviation”</h3>
-          <p class="card-excerpt">Optimism bias affects pilots, maintainers, controllers and airport staff alike. How the illusion of invulnerability quietly raises risk — and how to turn exposure into vigilance.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/12" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="#" data-watch="/12" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep11.jpg" alt="Episode 11 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 11 · NOV 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“Ambiguity Is the Hazard”</h3>
-          <p class="card-excerpt">Conflicting indications, unclear instructions, incomplete data and competing priorities all create mental fog. Learn to spot ambiguity early, slow down, and act deliberately.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/11" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="#" data-watch="/11" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep10.jpg" alt="Episode 10 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 10 · OCT 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“When You Are the Safety Department”</h3>
-          <p class="card-excerpt">No safety office and no one watching? Build a personal safety system with checklists, peer feedback, debriefs and deliberate self-accountability.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/10" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="#" data-watch="/10" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep09.jpg" alt="Episode 9 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 09 · SEP 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“Operating Without a Safety Net”</h3>
-          <p class="card-excerpt">Bush pilots, remote maintainers and solo controllers work without redundancy or backup. The transferable lessons — and the habits that keep your margins intact.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/9" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="#" data-watch="/9" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep08.jpg" alt="Episode 8 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 08 · AUG 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“Twelve Habits That Keep Us Out of the Statistics”</h3>
-          <p class="card-excerpt">Twelve research-backed behaviors any aviator can adopt to reduce risk, presented checklist-style so you can self-assess and make small changes that pay off over a career.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/8" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="#" data-watch="/8" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep07.jpg" alt="Episode 7 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 07 · JUL 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“What Safer Decision-Makers Have in Common”</h3>
-          <p class="card-excerpt">The cognitive, behavioral and social traits linked to safer outcomes among women aviators — translated into practical insights for every aviator, in every role.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/7" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="https://www.buzzsprout.com/2588945/episodes/19794249-what-safer-decision-makers-have-in-common" target="_blank" rel="noopener" class="icon-btn" title="Listen on podcast">🎧</a>
-            <a href="#" data-watch="/7" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep06.jpg" alt="Episode 6 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 06 · JUN 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“When Routine Becomes the Risk”</h3>
-          <p class="card-excerpt">The most dangerous flight is often the one flown a hundred times. How familiarity breeds complacency — and how vigilant aviators keep routine work from turning hazardous.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/6" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="https://www.buzzsprout.com/2588945/episodes/19678770-when-routine-becomes-the-risk" target="_blank" rel="noopener" class="icon-btn" title="Listen on podcast">🎧</a>
-            <a href="#" data-watch="/6" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep05.jpg" alt="Episode 5 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 05 · MAY 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“The Habits You Didn’t Choose”</h3>
-          <p class="card-excerpt">How local aviation culture teaches us to fly — and maintain. Shop norms, documentation habits, and the shortcuts we absorb without noticing.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/5" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="https://www.buzzsprout.com/2588945/episodes/19628647-the-habits-you-didn-t-choose" target="_blank" rel="noopener" class="icon-btn" title="Listen on podcast">🎧</a>
-            <a href="#" data-watch="/5" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep04.jpg" alt="Episode 4 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 04 · APR 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“When Everyone Heard Something Different”</h3>
-          <p class="card-excerpt">Tenerife and beyond — ambiguous ATC instructions, rushed handoffs, and casual ramp communication that quietly erode shared awareness.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/4" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="https://www.buzzsprout.com/2588945/episodes/19498742-when-everyone-heard-something-different" target="_blank" rel="noopener" class="icon-btn" title="Listen on podcast">🎧</a>
-            <a href="#" data-watch="/4" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep03.jpg" alt="Episode 3 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 03 · MAR 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“When Automation Becomes the Risk”</h3>
-          <p class="card-excerpt">How automation affects attention, trust and complacency — and why aviators in every role need to stay actively engaged.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/3" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="https://www.buzzsprout.com/2588945/episodes/19362441-when-automation-becomes-the-risk" target="_blank" rel="noopener" class="icon-btn" title="Listen on podcast">🎧</a>
-            <a href="#" data-watch="/3" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep02.jpg" alt="Episode 2 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 02 · FEB 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“When Intuition Isn’t Enough”</h3>
-          <p class="card-excerpt">Decisions under pressure with incomplete information. FOR-DEC gives aviators structure when gut feel alone falls short.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/2" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="https://www.buzzsprout.com/2588945/episodes/18832154-when-intuition-isn-t-enough" target="_blank" rel="noopener" class="icon-btn" title="Listen on podcast">🎧</a>
-            <a href="#" data-watch="/2" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-thumb">
-          <img src="images/ep01.jpg" alt="Episode 1 artwork" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
-          <span class="ep-num">EP 01 · JAN 2026</span>
-          <div class="play-btn"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">Archived · Earns WINGS + AMT / IA Credit</div>
-          <h3>“Experience Is Valuable — But Attention Is Invaluable”</h3>
-          <p class="card-excerpt">Attentiveness correlates more strongly with good decisions than time on the job. This episode introduces “aviator” as the unifying label.</p>
-          <div class="card-actions">
-            <a href="#" data-watch="/1" target="_blank" rel="noopener" class="btn btn-teal btn-sm">▶ Watch</a>
-            <a href="https://www.buzzsprout.com/2588945/episodes/18650733-experience-is-valuable-attention-is-invaluable" target="_blank" rel="noopener" class="icon-btn" title="Listen on podcast">🎧</a>
-            <a href="#" data-watch="/1" target="_blank" rel="noopener" class="icon-btn" title="Resources, disclaimer &amp; WINGS quiz">📄</a>
-          </div>
-        </div>
-      </article>
-    </div>
+    <div class="archives-grid" id="archives-grid"></div>
   </div>
 </section>
 
@@ -1462,7 +1238,7 @@
       <div>
         <h4>Watch, Listen &amp; Shop</h4>
         <ul>
-          <li><a href="#" data-watch="" target="_blank" rel="noopener">Live Stream</a></li>
+          <li><a href="#" id="live-stream-link">Live Stream</a></li>
           <li><a href="#archives">Archives</a></li>
           <li><a href="#podcast">Podcast</a></li>
           <li><a href="#newsletter">Newsletter</a></li>
@@ -1497,39 +1273,133 @@
 </footer>
 
 <script>
-// Base address for Watch / Live Stream links.
-// Empty = standby mode: those links go nowhere. Set to the stream's address when this page goes live.
-var WATCH_BASE = '';
+// All episode content comes from data/episodes.json (see data/README.md).
+// Nothing about a specific episode is written in this file.
 (function () {
-  document.querySelectorAll('a[data-watch]').forEach(function (a) {
-    if (WATCH_BASE) {
-      a.href = WATCH_BASE + a.getAttribute('data-watch');
-    } else {
-      a.href = '#';
-      a.removeAttribute('target');
-      a.addEventListener('click', function (e) { e.preventDefault(); });
+  var TZ = 'America/Chicago';
+  var MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+
+  function $(id) { return document.getElementById(id); }
+  function make(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  // Empty url = inert link (goes nowhere, opens nothing).
+  function setLink(a, url) {
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.href = '#'; a.removeAttribute('target'); a.addEventListener('click', function (e) { e.preventDefault(); }); }
+  }
+  function watchUrl(e) { return e.links.youtube || e.links.facebook || ''; }
+  function fmt(iso, opts) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: TZ }, opts)).format(new Date(iso)); }
+  function monthLabel(e) {
+    if (e.airs) { var d = new Date(e.airs); var parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: 'numeric' }).formatToParts(d);
+      var y = parts.filter(function (p) { return p.type === 'year'; })[0].value, m = parts.filter(function (p) { return p.type === 'month'; })[0].value;
+      return MONTHS[m - 1] + ' ' + y; }
+    var ym = e.month.split('-'); return MONTHS[ym[1] - 1] + ' ' + ym[0];
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function iconBtn(url, title, glyph) {
+    var a = make('a', 'icon-btn', glyph); a.title = title; setLink(a, url); return a;
+  }
+
+  function archiveCard(e) {
+    var card = make('article', 'card');
+    var thumb = make('div', 'card-thumb');
+    var img = document.createElement('img');
+    img.src = e.art || 'images/ost-generic.jpg'; img.alt = 'Episode ' + e.number + ' artwork'; img.loading = 'lazy';
+    img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;';
+    thumb.appendChild(img);
+    thumb.appendChild(make('span', 'ep-num', 'EP ' + pad(e.number) + ' · ' + monthLabel(e)));
+    thumb.appendChild(make('div', 'play-btn'));
+    var body = make('div', 'card-body');
+    body.appendChild(make('div', 'card-meta', 'Archived · Earns WINGS + AMT / IA Credit'));
+    body.appendChild(make('h3', null, '\u201C' + e.title + '\u201D'));
+    body.appendChild(make('p', 'card-excerpt', e.summary));
+    var actions = make('div', 'card-actions');
+    var w = make('a', 'btn btn-teal btn-sm', '\u25B6 Watch'); setLink(w, watchUrl(e)); actions.appendChild(w);
+    if (e.links.youtube && e.links.facebook) actions.appendChild(iconBtn(e.links.facebook, 'Watch on Facebook', 'f'));
+    if (e.links.podcast) actions.appendChild(iconBtn(e.links.podcast, 'Listen on podcast', '\uD83C\uDFA7'));
+    if (e.links.resources) actions.appendChild(iconBtn(e.links.resources, 'Resources, disclaimer & WINGS quiz', '\uD83D\uDCC4'));
+    body.appendChild(actions);
+    card.appendChild(thumb); card.appendChild(body);
+    return card;
+  }
+
+  function upcomingCard(e, isNext) {
+    var a = make('a', 'upcoming-card'); a.href = '#newsletter';
+    a.appendChild(make('span', 'ep', 'Episode ' + e.number + (isNext ? ' · Up Next' : '')));
+    a.appendChild(make('span', 'date', fmt(e.airs, { month: 'short', day: 'numeric', year: 'numeric' })));
+    a.appendChild(make('span', 'title', e.title + (e.subtitle ? ': ' + e.subtitle : '')));
+    a.appendChild(make('span', 'reminder', '\uD83D\uDD14  Remind me'));
+    return a;
+  }
+
+  function countdown(airIso, ep) {
+    var el = $('ost-countdown');
+    var ms = new Date(airIso) - new Date();
+    var days = Math.floor(ms / 86400000);
+    var text;
+    if (ms <= 0 && ms > -5400000) { text = 'Episode ' + ep + ' \u00B7 Live Now'; }
+    else if (ms <= 0) { text = 'Episode ' + ep + ' \u00B7 Archive Coming Soon'; }
+    else if (days === 0) { text = 'Next Episode \u00B7 Tonight at 7:00 Central'; }
+    else if (days === 1) { text = 'Next Episode \u00B7 Tomorrow Night'; }
+    else if (days < 15) { text = 'Next Episode \u00B7 ' + days + ' Days Away'; }
+    else { text = 'Next Episode \u00B7 ' + Math.round(days / 7) + ' Weeks Away'; }
+    el.textContent = text;
+  }
+
+  function init(data) {
+    var all = data.episodes || [];
+    var upcoming = all.filter(function (e) { return e.status === 'upcoming'; })
+                      .sort(function (a, b) { return new Date(a.airs) - new Date(b.airs); });
+    var archived = all.filter(function (e) { return e.status === 'archived'; })
+                      .sort(function (a, b) { return b.number - a.number; });
+
+    // Hero: the next upcoming episode; if there is none, the newest archived one.
+    var h = upcoming[0] || archived[0];
+    if (h) {
+      $('hero-title').textContent = h.title;
+      $('hero-tagline').textContent = 'Episode ' + h.number + ' \u00B7 ' + (h.tagline || h.subtitle || '');
+      $('hero-summary').textContent = h.summary || '';
+      setLink($('hero-watch'), watchUrl(h));
+      if (h.status === 'upcoming') {
+        $('hero-date').textContent = fmt(h.airs, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        $('hero-time').textContent = fmt(h.airs, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+        countdown(h.airs, h.number);
+      } else {
+        $('hero-date').textContent = monthLabel(h);
+        $('hero-time').textContent = 'On demand';
+        $('ost-countdown').textContent = 'Latest Episode \u00B7 Archived';
+        $('hero-watch').textContent = '\u25B6  Watch the Archive';
+      }
     }
-  });
 
-  // Standby mode: the newsletter form is wired to nothing. Replace this block with the real list's form handler on go-live.
-  var nf = document.querySelector('.newsletter-form');
-  if (nf) nf.addEventListener('submit', function (e) { e.preventDefault(); });
+    var list = $('upcoming-list');
+    upcoming.forEach(function (e, i) { list.appendChild(upcomingCard(e, i === 0)); });
+    if (!upcoming.length) { var sec = list.closest('section'); if (sec) sec.style.display = 'none'; }
 
-  var el = document.getElementById('ost-countdown');
-  if (!el) return;
-  var air = new Date(el.getAttribute('data-air'));
-  if (isNaN(air)) return;
-  var ep = el.getAttribute('data-ep');
-  var ms = air - new Date();
-  var days = Math.floor(ms / 86400000);
-  var text;
-  if (ms <= 0 && ms > -5400000) { text = 'Episode ' + ep + ' · Live Now'; }
-  else if (ms <= 0) { text = 'Episode ' + ep + ' · Archive Coming Soon'; }
-  else if (days === 0) { text = 'Next Episode · Tonight at 7:00 Central'; }
-  else if (days === 1) { text = 'Next Episode · Tomorrow Night'; }
-  else if (days < 15) { text = 'Next Episode · ' + days + ' Days Away'; }
-  else { text = 'Next Episode · ' + Math.round(days / 7) + ' Weeks Away'; }
-  el.textContent = text;
+    var grid = $('archives-grid');
+    archived.forEach(function (e) { grid.appendChild(archiveCard(e)); });
+
+    // Live Stream link in the footer.
+    setLink($('live-stream-link'), (data.site || {}).liveStreamUrl || '');
+
+    // Newsletter form: empty action = wired to nothing.
+    var nf = document.querySelector('.newsletter-form');
+    var act = (data.site || {}).newsletterFormAction || '';
+    if (nf) {
+      if (act) { nf.action = act; nf.method = 'post'; nf.target = '_blank'; }
+      else { nf.addEventListener('submit', function (ev) { ev.preventDefault(); }); }
+    }
+  }
+
+  fetch('data/episodes.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('episodes.json ' + r.status); return r.json(); })
+    .then(init)
+    .catch(function (err) { console.error('Could not load episode data:', err); });
 })();
 </script>
 

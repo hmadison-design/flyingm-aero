@@ -1,0 +1,208 @@
+{
+  "_help": "See README.md in this folder. One record per episode. Set status to upcoming or archived. Leave a link empty until it exists.",
+  "site": {
+    "liveStreamUrl": "",
+    "newsletterFormAction": ""
+  },
+  "episodes": [
+    {
+      "number": 13,
+      "status": "upcoming",
+      "title": "The Task You Meant to Finish",
+      "subtitle": "Why Good Aviators Forget",
+      "tagline": "Why good aviators forget.",
+      "airs": "2027-01-13T19:00:00-06:00",
+      "summary": "Pilots, controllers and maintainers routinely suspend one task to deal with another — then have to remember to come back. Join Jolie & Harvey live as they explore prospective memory, the brain’s ability to carry an intention forward, and why it fails even for good aviators.",
+      "art": "",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "",
+        "resources": ""
+      }
+    },
+    {
+      "number": 14,
+      "status": "upcoming",
+      "title": "When the Unexpected Hijacks the Brain",
+      "subtitle": "Startle, Surprise, and Recovery",
+      "airs": "2027-02-10T19:00:00-06:00",
+      "summary": "",
+      "art": "",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "",
+        "resources": ""
+      }
+    },
+    {
+      "number": 12,
+      "status": "archived",
+      "title": "The Most Dangerous Thought in Aviation",
+      "summary": "Optimism bias affects pilots, maintainers, controllers and airport staff alike. How the illusion of invulnerability quietly raises risk — and how to turn exposure into vigilance.",
+      "month": "2026-12",
+      "art": "images/episodes/ep12.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "",
+        "resources": ""
+      }
+    },
+    {
+      "number": 11,
+      "status": "archived",
+      "title": "Ambiguity Is the Hazard",
+      "summary": "Conflicting indications, unclear instructions, incomplete data and competing priorities all create mental fog. Learn to spot ambiguity early, slow down, and act deliberately.",
+      "month": "2026-11",
+      "art": "images/episodes/ep11.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "",
+        "resources": ""
+      }
+    },
+    {
+      "number": 10,
+      "status": "archived",
+      "title": "When You Are the Safety Department",
+      "summary": "No safety office and no one watching? Build a personal safety system with checklists, peer feedback, debriefs and deliberate self-accountability.",
+      "month": "2026-10",
+      "art": "images/episodes/ep10.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "",
+        "resources": ""
+      }
+    },
+    {
+      "number": 9,
+      "status": "archived",
+      "title": "Operating Without a Safety Net",
+      "summary": "Bush pilots, remote maintainers and solo controllers work without redundancy or backup. The transferable lessons — and the habits that keep your margins intact.",
+      "month": "2026-09",
+      "art": "images/episodes/ep09.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "",
+        "resources": ""
+      }
+    },
+    {
+      "number": 8,
+      "status": "archived",
+      "title": "Twelve Habits That Keep Us Out of the Statistics",
+      "summary": "Twelve research-backed behaviors any aviator can adopt to reduce risk, presented checklist-style so you can self-assess and make small changes that pay off over a career.",
+      "month": "2026-08",
+      "art": "images/episodes/ep08.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "",
+        "resources": ""
+      }
+    },
+    {
+      "number": 7,
+      "status": "archived",
+      "title": "What Safer Decision-Makers Have in Common",
+      "summary": "The cognitive, behavioral and social traits linked to safer outcomes among women aviators — translated into practical insights for every aviator, in every role.",
+      "month": "2026-07",
+      "art": "images/episodes/ep07.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "https://www.buzzsprout.com/2588945/episodes/19794249-what-safer-decision-makers-have-in-common",
+        "resources": ""
+      }
+    },
+    {
+      "number": 6,
+      "status": "archived",
+      "title": "When Routine Becomes the Risk",
+      "summary": "The most dangerous flight is often the one flown a hundred times. How familiarity breeds complacency — and how vigilant aviators keep routine work from turning hazardous.",
+      "month": "2026-06",
+      "art": "images/episodes/ep06.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "https://www.buzzsprout.com/2588945/episodes/19678770-when-routine-becomes-the-risk",
+        "resources": ""
+      }
+    },
+    {
+      "number": 5,
+      "status": "archived",
+      "title": "The Habits You Didn’t Choose",
+      "summary": "How local aviation culture teaches us to fly — and maintain. Shop norms, documentation habits, and the shortcuts we absorb without noticing.",
+      "month": "2026-05",
+      "art": "images/episodes/ep05.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "https://www.buzzsprout.com/2588945/episodes/19628647-the-habits-you-didn-t-choose",
+        "resources": ""
+      }
+    },
+    {
+      "number": 4,
+      "status": "archived",
+      "title": "When Everyone Heard Something Different",
+      "summary": "Tenerife and beyond — ambiguous ATC instructions, rushed handoffs, and casual ramp communication that quietly erode shared awareness.",
+      "month": "2026-04",
+      "art": "images/episodes/ep04.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "https://www.buzzsprout.com/2588945/episodes/19498742-when-everyone-heard-something-different",
+        "resources": ""
+      }
+    },
+    {
+      "number": 3,
+      "status": "archived",
+      "title": "When Automation Becomes the Risk",
+      "summary": "How automation affects attention, trust and complacency — and why aviators in every role need to stay actively engaged.",
+      "month": "2026-03",
+      "art": "images/episodes/ep03.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "https://www.buzzsprout.com/2588945/episodes/19362441-when-automation-becomes-the-risk",
+        "resources": ""
+      }
+    },
+    {
+      "number": 2,
+      "status": "archived",
+      "title": "When Intuition Isn’t Enough",
+      "summary": "Decisions under pressure with incomplete information. FOR-DEC gives aviators structure when gut feel alone falls short.",
+      "month": "2026-02",
+      "art": "images/episodes/ep02.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "https://www.buzzsprout.com/2588945/episodes/18832154-when-intuition-isn-t-enough",
+        "resources": ""
+      }
+    },
+    {
+      "number": 1,
+      "status": "archived",
+      "title": "Experience Is Valuable — But Attention Is Invaluable",
+      "summary": "Attentiveness correlates more strongly with good decisions than time on the job. This episode introduces “aviator” as the unifying label.",
+      "month": "2026-01",
+      "art": "images/episodes/ep01.jpg",
+      "links": {
+        "youtube": "",
+        "facebook": "",
+        "podcast": "https://www.buzzsprout.com/2588945/episodes/18650733-experience-is-valuable-attention-is-invaluable",
+        "resources": ""
+      }
+    }
+  ]
+}
