@@ -1,10 +1,10 @@
 # On Second Thought: where everything lives
 
-The page (`/show/index.html`) contains no episode content. It reads `data/episodes.json`
+The page (`/index.html`) contains no episode content. It reads `data/episodes.json`
 and builds the hero, Coming Up cards, and Episode Archives from it. To add or change an
 episode, edit that one file, add the files it points to, and push.
 
-## Folder map (all paths are inside ost-live/show/)
+## Folder map (all paths are inside ost-live/)
 
 | What | Where |
 | --- | --- |

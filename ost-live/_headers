@@ -1,4 +1,1 @@
-/show/*
-  X-Robots-Tag: noindex, nofollow
-/show
-  X-Robots-Tag: noindex, nofollow
+# Intentionally empty: the site is public and indexable.
