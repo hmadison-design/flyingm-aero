@@ -207,6 +207,8 @@ body { height: 100vh; height: 100dvh; overflow: hidden; }
 .cal-cell.today { border-color: var(--sky); background: rgba(40,128,190,.07); }
 .cal-day-num { font-size: 2.1rem; font-weight: 700; color: var(--teal); opacity: .6; margin-bottom: 3px; line-height: 1; }
 .cal-cell.today .cal-day-num { color: var(--sky); opacity: 1; }
+.show-nite { background: var(--deep); color: #ffd54a; border-radius: 3px; padding: 3px 4px; margin-bottom: 3px; font-family: var(--font-display); font-size: .95rem; font-weight: 700; letter-spacing: .05em; line-height: 1.1; text-align: center; white-space: nowrap; flex-shrink: 0; }
+.agenda-day .show-nite { display: inline-block; padding: 5px 12px; margin-bottom: 8px; }
 .cal-item { border-radius: 2px; padding: 3px 5px; font-size: .62rem; font-weight: 500; cursor: pointer; overflow: hidden; line-height: 1.35; transition: opacity .15s; display: flex; flex-direction: column; gap: 1px; color: #222; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
 .cal-item:hover { opacity: .8; }
 .cal-item-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -239,6 +241,7 @@ html.tablet #list-view, html.tablet #calendar-view { padding: 14px 18px; }
 html.tablet .cal-dow { font-size: 1.3rem; }
 html.tablet .cal-day-num { font-size: 1.4rem; }
 html.tablet .cal-cell { min-height: 90px; }
+html.tablet .cal-cell .show-nite { font-size: .72rem; letter-spacing: .02em; padding: 3px 2px; }
 html.tablet .cal-item { font-size: .7rem; }
 html.tablet .archive-results { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 
@@ -1053,6 +1056,19 @@ function assigneeShort(a) {
   return a;
 }
 
+// SHOW NITE: visual reminder only (no card), second Wednesday of each month in 2027.
+const SHOW_NITE_YEAR = 2027;
+function isShowNite(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return y === SHOW_NITE_YEAR && d >= 8 && d <= 14 && new Date(y, m - 1, d).getDay() === 3;
+}
+function showNiteEl() {
+  const el = document.createElement('div');
+  el.className = 'show-nite';
+  el.textContent = '★ SHOW NITE';
+  return el;
+}
+
 function renderAgenda() {
   const box = document.getElementById('cal-agenda');
   box.innerHTML = '';
@@ -1062,6 +1078,10 @@ function renderAgenda() {
     if (c.archived || !c.dueDate || !c.dueDate.startsWith(prefix)) return;
     (byDate[c.dueDate] = byDate[c.dueDate] || []).push(c);
   });
+  for (let d = 8; d <= 14; d++) {
+    const ds = prefix + String(d).padStart(2,'0');
+    if (isShowNite(ds)) byDate[ds] = byDate[ds] || [];
+  }
   const dates = Object.keys(byDate).sort();
   if (!dates.length) { box.innerHTML = '<div class="empty-note">Nothing is due this month.</div>'; return; }
   const todayStr = new Date().toLocaleDateString('en-CA');
@@ -1070,6 +1090,7 @@ function renderAgenda() {
     day.className = 'agenda-day' + (d === todayStr ? ' today' : d < todayStr ? ' past' : '');
     const label = new Date(d + 'T00:00:00').toLocaleDateString('en-US', { weekday:'long', month:'short', day:'numeric' });
     day.innerHTML = `<h3>${d === todayStr ? 'Today, ' : ''}${escHtml(label)}</h3>`;
+    if (isShowNite(d)) day.appendChild(showNiteEl());
     sortCards(byDate[d]).forEach(c => {
       const el = document.createElement('div');
       el.className = 'card'; el.dataset.col = c.column;
@@ -1136,6 +1157,8 @@ function renderCalendar() {
     }
 
     const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+
+    if (isShowNite(dateStr)) cell.appendChild(showNiteEl());
 
     const dayNum = document.createElement('div');
     dayNum.className = 'cal-day-num';
